@@ -869,15 +869,15 @@ ${String(config.customCSS)}`);
 
 function buildExportCSS(config) {
   const header = `/**
- * @name Discord Layer Custom Theme
- * @description Exported from Discord Layer personal customization studio
+ * @name PrismLayer Custom Theme
+ * @description Exported from PrismLayer personal customization studio
  * @version 1.0.0
- * @author You (via Discord Layer)
+ * @author You (via PrismLayer)
  */
 `;
   const note =
     config && (config.bgType === 'image' || config.bgType === 'video') && String(config.bgUrl || '').startsWith('layer-asset://')
-      ? `/* Note: Your background is stored locally in Discord Layer (${config.bgAssetId}).\n * If using this CSS outside Discord Layer (e.g. Vencord/BetterDiscord), replace the url(...) below with an https:// image link or local data URL. */\n`
+      ? `/* Note: Your background is stored locally in PrismLayer (${config.bgAssetId}).\n * If using this CSS outside PrismLayer, replace the url(...) below with an https:// image link or local data URL. */\n`
       : '';
   return header + note + buildThemeCSS(config, { embedBackgroundInCss: true });
 }

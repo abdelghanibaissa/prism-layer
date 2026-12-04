@@ -15,4 +15,5 @@ desktop.ini
 *.log
 *.tmp
 release-stage/
+PrismLayer-*.zip
 DiscordLayer-*.zip

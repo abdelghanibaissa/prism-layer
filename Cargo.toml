@@ -1,8 +1,8 @@
 [package]
-name = "discord-layer"
+name = "prism-layer"
 version = "1.0.0"
 edition = "2021"
-description = "Lightweight native Rust customization layer for Discord using WebView2"
+description = "PrismLayer — Lightweight native Rust + WebView2 customization layer for Discord"
 
 [dependencies]
 tao = "0.38"

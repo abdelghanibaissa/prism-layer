@@ -1,16 +1,16 @@
 $ErrorActionPreference = "Stop"
 
 $AppDir = Split-Path -Parent $MyInvocation.MyCommand.Path
-$PortableExe = Join-Path $AppDir "discord-layer.exe"
-$CargoExe = Join-Path $AppDir "target\release\discord-layer.exe"
-$IconPath = Join-Path $AppDir "assets\discord-layer.ico"
+$PortableExe = Join-Path $AppDir "prism-layer.exe"
+$CargoExe = Join-Path $AppDir "target\release\prism-layer.exe"
+$IconPath = Join-Path $AppDir "assets\prism-layer.ico"
 
 if (Test-Path $PortableExe) {
   $ExePath = $PortableExe
 } elseif (Test-Path $CargoExe) {
   $ExePath = $CargoExe
 } else {
-  Write-Host "discord-layer.exe not found in $AppDir or target\release\" -ForegroundColor Red
+  Write-Host "prism-layer.exe not found in $AppDir or target\release\" -ForegroundColor Red
   Write-Host "Build with 'cargo build --release' or extract the full release zip first." -ForegroundColor Yellow
   exit 1
 }
@@ -18,15 +18,15 @@ if (Test-Path $PortableExe) {
 $WshShell = New-Object -ComObject WScript.Shell
 
 $Targets = @(
-  (Join-Path ([Environment]::GetFolderPath("Desktop")) "Discord Layer.lnk"),
-  (Join-Path ([Environment]::GetFolderPath("Programs")) "Discord Layer.lnk")
+  (Join-Path ([Environment]::GetFolderPath("Desktop")) "PrismLayer.lnk"),
+  (Join-Path ([Environment]::GetFolderPath("Programs")) "PrismLayer.lnk")
 )
 
 foreach ($ShortcutPath in $Targets) {
   $Shortcut = $WshShell.CreateShortcut($ShortcutPath)
   $Shortcut.TargetPath = $ExePath
   $Shortcut.WorkingDirectory = $AppDir
-  $Shortcut.Description = "Discord Layer (Native Rust)"
+  $Shortcut.Description = "PrismLayer - Personal Customization Layer for Discord"
   if (Test-Path $IconPath) {
     $Shortcut.IconLocation = "$IconPath,0"
   }
@@ -35,4 +35,4 @@ foreach ($ShortcutPath in $Targets) {
 }
 
 Write-Host ""
-Write-Host "Done! Launch Discord Layer anytime from your Desktop or Start Menu (and pin it to your Taskbar)." -ForegroundColor Cyan
+Write-Host "Done! Launch PrismLayer anytime from your Desktop or Start Menu (and pin it to your Taskbar)." -ForegroundColor Cyan

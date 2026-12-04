@@ -224,8 +224,8 @@ fn dispatch_ipc(
                 .and_then(|v| v.as_str())
                 .unwrap_or("");
             let target = rfd::FileDialog::new()
-                .set_title("Export Discord Layer CSS Theme")
-                .set_file_name("discord-layer.theme.css")
+                .set_title("Export PrismLayer CSS Theme")
+                .set_file_name("prismlayer.theme.css")
                 .add_filter("CSS Theme", &["css"])
                 .save_file();
             match target {
@@ -326,7 +326,7 @@ fn spawn_instance_listener(listener: TcpListener, proxy: EventLoopProxy<UserEven
             let _ = stream.set_read_timeout(Some(Duration::from_millis(300)));
             let mut line = String::new();
             let mut reader = BufReader::new(&stream);
-            if reader.read_line(&mut line).is_ok() && line.trim() == "DISCORD_LAYER_SHOW" {
+            if reader.read_line(&mut line).is_ok() && line.trim() == "PRISM_LAYER_SHOW" {
                 let mut s = stream;
                 let _ = s.write_all(b"OK\n");
                 let _ = proxy.send_event(UserEvent::ShowWindow);
@@ -336,7 +336,7 @@ fn spawn_instance_listener(listener: TcpListener, proxy: EventLoopProxy<UserEven
 }
 
 fn main() -> wry::Result<()> {
-    // Check if another Discord Layer instance is already running (e.g. minimized in tray)
+    // Check if another PrismLayer instance is already running (e.g. minimized in tray)
     let instance_listener = match TcpListener::bind(SINGLE_INSTANCE_ADDR) {
         Ok(listener) => Some(listener),
         Err(_) => {
@@ -344,7 +344,7 @@ fn main() -> wry::Result<()> {
                 if let Ok(mut stream) = TcpStream::connect_timeout(&addr, Duration::from_millis(250))
                 {
                     let _ = stream.set_read_timeout(Some(Duration::from_millis(250)));
-                    let _ = stream.write_all(b"DISCORD_LAYER_SHOW\n");
+                    let _ = stream.write_all(b"PRISM_LAYER_SHOW\n");
                     let mut resp = String::new();
                     let mut reader = BufReader::new(stream);
                     if reader.read_line(&mut resp).is_ok() && resp.trim() == "OK" {
@@ -394,7 +394,7 @@ fn main() -> wry::Result<()> {
     let saved_win = load_window_state(&paths);
 
     let window = WindowBuilder::new()
-        .with_title("Discord Layer")
+        .with_title("PrismLayer")
         .with_inner_size(PhysicalSize::new(
             saved_win.width.max(940),
             saved_win.height.max(600),
@@ -403,7 +403,7 @@ fn main() -> wry::Result<()> {
         .with_window_icon(win_icon)
         .with_always_on_top(initial_always_on_top)
         .build(&event_loop)
-        .expect("Failed to create Discord Layer window");
+        .expect("Failed to create PrismLayer window");
 
     if let (Some(x), Some(y)) = (saved_win.x, saved_win.y) {
         let on_screen = window.available_monitors().any(|m| {
@@ -424,14 +424,14 @@ fn main() -> wry::Result<()> {
 
     // Build system tray & menu
     let tray_menu = Menu::new();
-    let show_item = MenuItem::new("Show Discord Layer", true, None);
-    let studio_item = MenuItem::new("Open Layer Studio (Ctrl+Shift+L)", true, None);
+    let show_item = MenuItem::new("Show PrismLayer", true, None);
+    let studio_item = MenuItem::new("Open PrismLayer Studio (Ctrl+Shift+L)", true, None);
     let zen_item = MenuItem::new("Toggle Zen Mode (Ctrl+Shift+Z)", true, None);
     let blur_item = MenuItem::new("Toggle Privacy Blur (Ctrl+Shift+B)", true, None);
     let night_item = MenuItem::new("Toggle Night Eye-Care (Ctrl+Shift+N)", true, None);
     let always_on_top_item = CheckMenuItem::new("Always on Top", true, initial_always_on_top, None);
     let close_to_tray_item = CheckMenuItem::new("Close to Tray", true, initial_close_to_tray, None);
-    let quit_item = MenuItem::new("Quit Discord Layer", true, None);
+    let quit_item = MenuItem::new("Quit PrismLayer", true, None);
 
     let _ = tray_menu.append(&show_item);
     let _ = tray_menu.append(&studio_item);
@@ -449,7 +449,7 @@ fn main() -> wry::Result<()> {
     let tray_img = TrayIconImage::from_rgba(tray_rgba, 32, 32).expect("Valid tray icon RGBA");
     let _tray_icon = TrayIconBuilder::new()
         .with_menu(Box::new(tray_menu))
-        .with_tooltip("Discord Layer (Rust)")
+        .with_tooltip("PrismLayer")
         .with_icon(tray_img)
         .build()
         .ok();

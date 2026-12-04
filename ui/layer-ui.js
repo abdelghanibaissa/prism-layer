@@ -1332,19 +1332,19 @@
       <button class="dl-fab-icon" id="dl-quick-night" title="Night Eye-Care Mode (Ctrl+Shift+N)">🌙</button>
       <button class="dl-fab-icon" id="dl-quick-zen" title="Zen / Focus Mode (Ctrl+Shift+Z)">🧘</button>
       <button class="dl-fab-icon" id="dl-quick-blur" title="Privacy Blur (Ctrl+Shift+B)">👁️</button>
-      <button class="dl-fab-btn" id="dl-open-studio" title="Open Discord Layer Studio (Ctrl+Shift+L)">
-        <span>✨</span><span class="dl-fab-label">Layer</span>
+      <button class="dl-fab-btn" id="dl-open-studio" title="Open PrismLayer Studio (Ctrl+Shift+L)">
+        <span>✨</span><span class="dl-fab-label">Prism</span>
       </button>
     </div>
 
     <div class="dl-drawer-backdrop" id="dl-backdrop"></div>
 
-    <aside class="dl-drawer" id="dl-drawer" aria-label="Discord Layer Customization Studio">
+    <aside class="dl-drawer" id="dl-drawer" aria-label="PrismLayer Customization Studio">
       <div class="dl-header">
         <div class="dl-brand">
           <div class="dl-brand-dot">✨</div>
           <div>
-            <div class="dl-brand-title">Discord Layer</div>
+            <div class="dl-brand-title">PrismLayer</div>
             <div class="dl-brand-sub">Personal UI Studio</div>
           </div>
         </div>
@@ -1438,7 +1438,7 @@
   backdrop.addEventListener('click', () => setDrawerOpen(false));
   masterEnable.addEventListener('change', () => {
     updateConfig({ enabled: masterEnable.checked }, false);
-    showToast(masterEnable.checked ? 'Discord Layer enabled' : 'Discord Layer paused');
+    showToast(masterEnable.checked ? 'PrismLayer enabled' : 'PrismLayer paused');
   });
 
   quickNightBtn.addEventListener('click', () => {
@@ -2195,7 +2195,7 @@
       deskSec.appendChild(
         createToggle({
           label: 'Always on Top',
-          desc: 'Keep Discord Layer pinned above other windows',
+          desc: 'Keep PrismLayer pinned above other windows',
           checked: Boolean(cfg.alwaysOnTop),
           onChange: async (v) => {
             updateConfig({ alwaysOnTop: v }, false);
@@ -2207,7 +2207,7 @@
       deskSec.appendChild(
         createToggle({
           label: 'Launch with Windows',
-          desc: 'Automatically start Discord Layer when you sign into your PC',
+          desc: 'Automatically start PrismLayer when you sign into your PC',
           checked: Boolean(state.desktopPrefs.openAtLogin),
           onChange: async (v) => {
             state.desktopPrefs.openAtLogin = v;
@@ -2393,7 +2393,7 @@
       const cssText = buildExportCSS(state.config);
       const res = await bridge.exportCSS(cssText);
       if (res && res.saved) {
-        showToast('Exported discord-layer.theme.css!');
+        showToast('Exported prismlayer.theme.css!');
       }
     });
 

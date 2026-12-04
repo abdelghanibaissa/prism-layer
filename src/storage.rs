@@ -52,9 +52,9 @@ pub struct AppPaths {
 
 impl AppPaths {
     pub fn resolve() -> Self {
-        let base = ProjectDirs::from("com", "discordlayer", "discord-layer-rs")
+        let base = ProjectDirs::from("com", "prismlayer", "prism-layer")
             .map(|p| p.data_dir().to_path_buf())
-            .unwrap_or_else(|| std::env::temp_dir().join("discord-layer-rs"));
+            .unwrap_or_else(|| std::env::temp_dir().join("prism-layer"));
 
         let webview_dir = base.join("webview2-data");
         let backgrounds_dir = base.join("backgrounds");
@@ -299,7 +299,7 @@ pub fn get_windows_autostart() -> bool {
             "query",
             r"HKCU\Software\Microsoft\Windows\CurrentVersion\Run",
             "/v",
-            "DiscordLayer",
+            "PrismLayer",
         ])
         .creation_flags(CREATE_NO_WINDOW)
         .output()
@@ -324,7 +324,7 @@ pub fn set_windows_autostart(enabled: bool) {
                     "add",
                     r"HKCU\Software\Microsoft\Windows\CurrentVersion\Run",
                     "/v",
-                    "DiscordLayer",
+                    "PrismLayer",
                     "/t",
                     "REG_SZ",
                     "/d",
@@ -340,7 +340,7 @@ pub fn set_windows_autostart(enabled: bool) {
                 "delete",
                 r"HKCU\Software\Microsoft\Windows\CurrentVersion\Run",
                 "/v",
-                "DiscordLayer",
+                "PrismLayer",
                 "/f",
             ])
             .creation_flags(CREATE_NO_WINDOW)

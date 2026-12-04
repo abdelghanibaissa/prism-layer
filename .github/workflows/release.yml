@@ -28,25 +28,25 @@ jobs:
           $tag = if ($env:GITHUB_REF_NAME -like 'v*') { $env:GITHUB_REF_NAME } else { 'v1.0.0' }
           $stage = "release-stage"
           New-Item -ItemType Directory -Force -Path "$stage\assets" | Out-Null
-          Copy-Item "target\release\discord-layer.exe" "$stage\"
-          Copy-Item "assets\discord-layer.ico","assets\icon.png" "$stage\assets\"
+          Copy-Item "target\release\prism-layer.exe" "$stage\"
+          Copy-Item "assets\prism-layer.ico","assets\icon.png" "$stage\assets\"
           Copy-Item "install-shortcut.ps1","Create-Desktop-Shortcut.bat","LICENSE" "$stage\"
           @"
-          Discord Layer ($tag) — Quick Start
-          ==================================
-          1. Extract this entire folder somewhere permanent (e.g. C:\Users\You\DiscordLayer).
-          2. Double-click discord-layer.exe to launch (or run Create-Desktop-Shortcut.bat to add a Desktop & Start Menu icon).
-          3. Sign in to Discord once — your session stays saved.
-          4. Click the glowing Layer pill in the bottom-right corner (or press Ctrl+Shift+L) to upload wallpapers & customize everything!
+          PrismLayer ($tag) — Quick Start
+          ===============================
+          1. Extract this entire folder somewhere permanent (e.g. C:\Users\You\PrismLayer).
+          2. Double-click prism-layer.exe to launch (or run Create-Desktop-Shortcut.bat to add a Desktop & Start Menu icon).
+          3. Sign in once — your session stays saved.
+          4. Hover the glowing Prism pill in the bottom-right corner (or press Ctrl+Shift+L) to upload wallpapers & customize everything!
 
           Shortcuts:
-          - Ctrl + Shift + L : Open / close Studio
+          - Ctrl + Shift + L : Open / close PrismLayer Studio
           - Ctrl + Shift + N : Night Eye-Care Mode
           - Ctrl + Shift + Z : Zen / Focus Mode
           - Ctrl + Shift + B : Privacy Blur
-          - Ctrl + Shift + R : Reload Discord
+          - Ctrl + Shift + R : Reload
           "@ | Set-Content "$stage\QUICKSTART.txt" -Encoding UTF8
-          $zipName = "DiscordLayer-$tag-win64.zip"
+          $zipName = "PrismLayer-$tag-win64.zip"
           Compress-Archive -Path "$stage\*" -DestinationPath $zipName -Force
           echo "ZIP_NAME=$zipName" >> $env:GITHUB_ENV
 
@@ -57,4 +57,4 @@ jobs:
           generate_release_notes: true
           files: |
             ${{ env.ZIP_NAME }}
-            target/release/discord-layer.exe
+            target/release/prism-layer.exe
