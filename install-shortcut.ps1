@@ -1,12 +1,17 @@
 $ErrorActionPreference = "Stop"
 
 $AppDir = Split-Path -Parent $MyInvocation.MyCommand.Path
-$ExePath = Join-Path $AppDir "target\release\discord-layer.exe"
+$PortableExe = Join-Path $AppDir "discord-layer.exe"
+$CargoExe = Join-Path $AppDir "target\release\discord-layer.exe"
 $IconPath = Join-Path $AppDir "assets\discord-layer.ico"
 
-if (-not (Test-Path $ExePath)) {
-  Write-Host "Release binary not found at: $ExePath" -ForegroundColor Red
-  Write-Host "Run 'cargo build --release' first, then re-run this script." -ForegroundColor Yellow
+if (Test-Path $PortableExe) {
+  $ExePath = $PortableExe
+} elseif (Test-Path $CargoExe) {
+  $ExePath = $CargoExe
+} else {
+  Write-Host "discord-layer.exe not found in $AppDir or target\release\" -ForegroundColor Red
+  Write-Host "Build with 'cargo build --release' or extract the full release zip first." -ForegroundColor Yellow
   exit 1
 }
 

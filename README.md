@@ -27,21 +27,23 @@ A lightweight, native **Rust** desktop customization layer that runs in front of
 
 ## Quick Start (Windows 10 / 11)
 
-### Prerequisites
+### Option 1 — Download Prebuilt Release (Easiest, No Rust Needed)
+
+1. Download **`DiscordLayer-v1.0.0-win64.zip`** from the **[Releases](../../releases/latest)** page.
+2. Extract the folder anywhere permanent (e.g. `C:\Users\You\DiscordLayer`).
+3. Double-click **`discord-layer.exe`** — or run **`Create-Desktop-Shortcut.bat`** to add a Desktop & Start Menu icon (you can pin it to your Taskbar!).
+4. Sign in to Discord once, then press **`Ctrl + Shift + L`** (or hover the bottom-right ✨ pill) to upload wallpapers and customize everything!
+
+### Option 2 — Build From Source
+
+#### Prerequisites
 - [Rust & Cargo](https://rustup.rs/) (with MSVC Build Tools)
 - Microsoft Edge WebView2 Runtime (pre-installed on Windows 11 and most Windows 10 PCs)
-
-### Build & Run
 
 ```powershell
 git clone https://github.com/<your-username>/discord-layer.git
 cd discord-layer
 cargo build --release
-```
-
-Create Desktop & Start Menu shortcuts (no console window, custom icon):
-
-```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\install-shortcut.ps1
 Start-Process .\target\release\discord-layer.exe
 ```

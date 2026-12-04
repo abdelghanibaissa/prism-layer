@@ -14,3 +14,5 @@ desktop.ini
 # Logs & temporary files
 *.log
 *.tmp
+release-stage/
+DiscordLayer-*.zip
